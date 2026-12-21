@@ -10,10 +10,18 @@ const envVars = {
 }
 
 describe('Execution tests', () => {
-  it('No parameters provided', async () => {
+  it('No parameters provided to migrate', async () => {
     const result = await execute('node ./dist/cli.js migrate', { cwd: '.' })
 
-    // Should fail with missing migrations-home (the only truly required option now)
+    // --migrations-home is optional for migrate, so the first missing setting reported is the host
+    expect(result.error?.code).toBe(1)
+    expect(result.stderr).toContain('Host is required')
+  })
+
+  it('No parameters provided to status', async () => {
+    const result = await execute('node ./dist/cli.js status', { cwd: '.' })
+
+    // status still requires --migrations-home
     expect(result.stderr).toBe("error: required option '--migrations-home <dir>' not specified\n")
   })
 
