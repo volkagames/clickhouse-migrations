@@ -530,6 +530,8 @@ The JSON format includes:
 - `component` - Component name (default: "clickhouse-migrations")
 - `details` - Optional error details (for errors)
 
+Records of the ClickHouse client go through the same logger, so they follow `--log-format` and `--log-level` and in JSON mode are one line each, with `component: "@clickhouse/client"`, the client's `module` and, for a failed request, `err`. The client's report of a failed request is logged at `debug`: the tool reports the same failure itself as an error.
+
 #### Log Level
 
 Filter logs by minimum severity with `--log-level`:

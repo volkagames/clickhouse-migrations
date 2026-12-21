@@ -21,7 +21,8 @@ vi.mock('fs/promises', () => ({
 
 const { mockClient, mockQuery, mockClose } = createMockClickHouseClient()
 
-vi.mock('@clickhouse/client', () => ({
+vi.mock('@clickhouse/client', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@clickhouse/client')>()),
   createClient: vi.fn(() => mockClient),
 }))
 

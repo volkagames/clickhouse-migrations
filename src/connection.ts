@@ -1,5 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { type ClickHouseClient, type ClickHouseClientConfigOptions, createClient } from '@clickhouse/client'
+import { clientLogConfig } from './client-logger'
+import type { ILogger } from './logger'
 import type { ConnectionConfig, CreateDbConfig } from './types'
 import {
   getErrorMessage,
@@ -21,14 +23,17 @@ export { DEFAULT_DB_ENGINE, DEFAULT_TABLE_ENGINE, MIGRATIONS_TABLE }
 /**
  * Creates a ClickHouse client connection.
  *
- * @param config - Connection configuration with required host
+ * @param config - Connection configuration with required host and the logger the client writes through
  * @returns Connected ClickHouse client
  * @throws Error if connection parameters are invalid
  */
-export const connect = async (config: ConnectionConfig & { host: string }): Promise<ClickHouseClient> => {
+export const connect = async (
+  config: ConnectionConfig & { host: string; logger: ILogger },
+): Promise<ClickHouseClient> => {
   const dbParams: ClickHouseClientConfigOptions = {
     url: config.host,
     application: 'clickhouse-migrations',
+    log: clientLogConfig(config.logger),
   }
 
   // Certificate authentication takes precedence over password
@@ -110,6 +115,7 @@ export const createDb = async (config: CreateDbConfig): Promise<void> => {
     caCert: config.caCert,
     cert: config.cert,
     key: config.key,
+    logger: config.logger,
   })
 
   try {

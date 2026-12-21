@@ -76,6 +76,7 @@ export const runMigration = async (config: MigrationRunConfig): Promise<void> =>
       caCert: config.caCert,
       cert: config.cert,
       key: config.key,
+      logger: config.logger,
     })
   }
 
@@ -88,6 +89,7 @@ export const runMigration = async (config: MigrationRunConfig): Promise<void> =>
     caCert: config.caCert,
     cert: config.cert,
     key: config.key,
+    logger: config.logger,
   })
 
   await verifyConnection(client, host)
@@ -162,6 +164,7 @@ export const getMigrationStatus = async (config: MigrationStatusConfig): Promise
     caCert: config.caCert,
     cert: config.cert,
     key: config.key,
+    logger: config.logger,
   })
 
   await verifyConnection(client, host)

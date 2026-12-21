@@ -10,7 +10,7 @@ importers:
     dependencies:
       '@clickhouse/client':
         specifier: ^1.14.0
-        version: 1.14.0
+        version: 1.26.0
       commander:
         specifier: ^14.0.2
         version: 14.0.2
@@ -134,12 +134,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@clickhouse/client-common@1.14.0':
-    resolution: {integrity: sha512-CyUcv2iCkZ1A++vmOSufYRpHR3aAWVfbrWed7ATzf0yyx/BW/2SEqlL07vBpSRa3BIkQe/DSOHVv8JkWZpUOwQ==}
-
-  '@clickhouse/client@1.14.0':
-    resolution: {integrity: sha512-co2spjR7wZoZ3Ck0H/jv76bpiuO3oJHtOmq9/gxFiod2DcT9NFg01u/hXcG8MJFnEJuMB6e3vGqS6IOnLwHqRw==}
-    engines: {node: '>=16'}
+  '@clickhouse/client@1.26.0':
+    resolution: {integrity: sha512-3utFAT/UXuGpiX4TyqOAmaxq+Qt8mi82Fyyt2ZJk9pVGc70UASSVavkVM03Sm4KC0ij1Z6iE4Z/3YbbO1tJI0A==}
+    engines: {node: '>=22'}
 
   '@esbuild/aix-ppc64@0.27.1':
     resolution: {integrity: sha512-HHB50pdsBX6k47S4u5g/CaLjqS3qwaOVE5ILsq64jyzgMhLuCuZ8rGzM9yhsAjfjkbgUPMzZEPa7DAp7yz6vuA==}
@@ -900,11 +897,7 @@ snapshots:
   '@biomejs/cli-win32-x64@2.3.8':
     optional: true
 
-  '@clickhouse/client-common@1.14.0': {}
-
-  '@clickhouse/client@1.14.0':
-    dependencies:
-      '@clickhouse/client-common': 1.14.0
+  '@clickhouse/client@1.26.0': {}
 
   '@esbuild/aix-ppc64@0.27.1':
     optional: true

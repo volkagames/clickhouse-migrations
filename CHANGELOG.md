@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Bug Fixes
+
+* **connection:** the ClickHouse client logs through the tool's logger, so its records follow `--log-format` and `--log-level`; in JSON mode they are single JSON lines instead of multi-line text (the `request_timeout` warning on `--timeout` above 60000, the report of a failed request). The client's report of a failed request, which duplicated the tool's own error, is now logged at debug.
+
 ## [2.6.4](https://github.com/volkagames/clickhouse-migrations/compare/v2.6.3...v2.6.4) (2025-12-17)
 
 

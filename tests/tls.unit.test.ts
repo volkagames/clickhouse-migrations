@@ -11,7 +11,8 @@ import { getTLSCertificatePaths } from './helpers/tlsHelper'
 // Mock the ClickHouse client to capture the connection parameters
 const { mockClient } = createMockClickHouseClient()
 
-vi.mock('@clickhouse/client', () => ({
+vi.mock('@clickhouse/client', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@clickhouse/client')>()),
   createClient: vi.fn(() => mockClient),
 }))
 

@@ -50,6 +50,7 @@ export interface CreateDbConfig extends Omit<ConnectionConfig, 'host'> {
   host: string
   dbName?: string
   dbEngine?: string
+  logger: ILogger
 }
 
 /** Configuration for running migrations */
